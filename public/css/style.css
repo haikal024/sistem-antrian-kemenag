@@ -11,8 +11,80 @@ body {
     line-height: 1.6;
 }
 
-/* ================= HEADER ================= */
 
+/* =====================================================
+   REKAP BULANAN
+===================================================== */
+.rekap-container {
+    max-width: 900px;
+    margin: 120px auto 40px;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.1);
+}
+
+.rekap-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #14532d;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.rekap-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.rekap-table th {
+    background: #15803d;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.rekap-table td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.rekap-table tr:nth-child(even) {
+    background: #f7fdf9;
+}
+
+.rekap-table tr:hover {
+    background: #ecfdf5;
+}
+
+.total-row {
+    font-weight: bold;
+    background: #dcfce7 !important;
+}
+
+.btn-kembali {
+    display: inline-block;
+    margin-top: 30px;
+    background: #15803d;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-kembali:hover {
+    background: #166534;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
 .header h1 {
     font-size: clamp(22px, 4vw, 38px);
     margin-bottom: 8px;
@@ -23,11 +95,14 @@ body {
     opacity: .9;
 }
 
-/* ================= CONTAINER ================= */
+
+/* =====================================================
+   CONTAINER (USER PAGE)
+===================================================== */
 .container {
     width: 95%;
     max-width: 1100px;
-    margin: 260px auto 40px auto;
+    margin: 260px auto 40px;
     background: white;
     padding: 40px 30px;
     border-radius: 18px;
@@ -35,7 +110,10 @@ body {
     text-align: center;
 }
 
-/* ================= BUTTON ================= */
+
+/* =====================================================
+   BUTTON GLOBAL
+===================================================== */
 button,
 .btn-panggil {
     background: #2e7d32;
@@ -56,7 +134,10 @@ button:hover,
     transform: translateY(-2px);
 }
 
-/* ================= GRID ================= */
+
+/* =====================================================
+   GRID & CARD
+===================================================== */
 .grid {
     display: grid;
     gap: 25px;
@@ -84,9 +165,23 @@ button:hover,
         padding: 25px 18px;
         margin-top: 240px;
     }
+
+    .rekap-container {
+        margin-top: 90px;
+        padding: 25px;
+    }
+
+    .rekap-title {
+        font-size: 22px;
+    }
+
+    .rekap-table th,
+    .rekap-table td {
+        padding: 10px;
+        font-size: 14px;
+    }
 }
 
-/* ================= CARD ================= */
 .card {
     background: linear-gradient(135deg,#2e7d32,#43a047);
     color: white;
@@ -103,7 +198,10 @@ button:hover,
     background: linear-gradient(135deg,#1b5e20,#2e7d32);
 }
 
-/* ================= HASIL ================= */
+
+/* =====================================================
+   HASIL ANTRIAN
+===================================================== */
 .hasil {
     margin-top: 30px;
     background: #e8f5e9;
@@ -115,18 +213,24 @@ button:hover,
     border: 2px dashed #2e7d32;
 }
 
-/* ================= FOOTER ================= */
+
+/* =====================================================
+   FOOTER
+===================================================== */
 .footer {
     margin-top: 40px;
     font-size: 14px;
     color: #777;
 }
 
-/* ================= ADMIN ================= */
+
+/* =====================================================
+   ADMIN PANEL
+===================================================== */
 .admin-container {
     width: 95%;
     max-width: 1000px;
-    margin: 120px auto 40px auto;
+    margin: 120px auto 40px;
     background: white;
     padding: 35px;
     border-radius: 18px;
@@ -160,7 +264,6 @@ button:hover,
     background: #166534;
 }
 
-/* ================= FORM ================= */
 .admin-form {
     display: flex;
     gap: 12px;
@@ -178,31 +281,15 @@ button:hover,
     flex: 1;
 }
 
-/* RESPONSIVE ADMIN */
-@media (max-width:768px) {
 
-    .admin-header {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
-    }
-
-    .admin-form {
-        flex-direction: column;
-    }
-
-    .admin-form select,
-    .admin-form button {
-        width: 100%;
-    }
-}
-
-/* ================= TABLE ================= */
+/* =====================================================
+   ADMIN TABLE
+===================================================== */
 .admin-table {
     width: 100%;
     border-collapse: collapse;
-    overflow: hidden;
     border-radius: 12px;
+    overflow: hidden;
 }
 
 .admin-table th {
@@ -220,7 +307,10 @@ button:hover,
     background: #f1f8f3;
 }
 
-/* ================= LOKET BUTTON ================= */
+
+/* =====================================================
+   LOKET BUTTON
+===================================================== */
 .loket-buttons {
     display: flex;
     gap: 12px;
@@ -241,7 +331,10 @@ button:hover,
     background: #166534;
 }
 
-/* ================= NOTIF ================= */
+
+/* =====================================================
+   NOTIFICATION
+===================================================== */
 .notif {
     background: #e8f5e9;
     padding: 14px;
@@ -250,7 +343,10 @@ button:hover,
     border-left: 5px solid #2e7d32;
 }
 
-/* ================= TV DISPLAY ================= */
+
+/* =====================================================
+   TV DISPLAY
+===================================================== */
 .tv-body {
     background: #000;
     color: #00ff9c;

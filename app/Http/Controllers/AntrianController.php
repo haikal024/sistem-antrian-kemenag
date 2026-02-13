@@ -29,53 +29,53 @@ class AntrianController extends Controller
     public function ambilAjax(Request $request)
     {
         $request->validate([
-            'layanan_kode' => 'required'
+            'layanan_kode' => 'required|exists:master_layanan,kode'
         ]);
 
-        $kode = $request->layanan_kode;
-        $today = date('Y-m-d');
+        $kode  = $request->layanan_kode;
+        $today = now()->toDateString();
 
-        $result = DB::transaction(function () use ($kode, $today) {
+        $antrian = DB::transaction(function () use ($kode, $today) {
 
-            $lastNomor = Antrian::where('layanan_kode', $kode)
-                ->whereDate('tanggal', $today)
-                ->lockForUpdate()
+            // 🔥 Lock semua antrian hari ini sekali saja
+            $queryHariIni = Antrian::whereDate('tanggal', $today)->lockForUpdate();
+
+            // Nomor terakhir berdasarkan layanan
+            $lastNomor = (clone $queryHariIni)
+                ->where('layanan_kode', $kode)
                 ->max('nomor');
 
             $nomor = $lastNomor ? $lastNomor + 1 : 1;
 
-            $totalHariIni = Antrian::whereDate('tanggal', $today)
-                ->lockForUpdate()
-                ->count();
+            // Hitung total hari ini untuk pembagian loket
+            $totalHariIni = $queryHariIni->count();
 
-            $loket = ($totalHariIni % 5) + 1;
+            $jumlahLoket = 5; // 🔥 bisa ubah sesuai kebutuhan
+            $loket = ($totalHariIni % $jumlahLoket) + 1;
 
-            $antrian = Antrian::create([
+            return Antrian::create([
                 'layanan_kode' => $kode,
                 'nomor'        => $nomor,
                 'tanggal'      => $today,
                 'status'       => 'menunggu',
                 'loket'        => $loket
             ]);
-
-            return $antrian;
         });
 
-        // 🔥 SIMPAN ID KE SESSION PERANGKAT INI
-        session(['antrian_id' => $result->id]);
+        // Simpan ke session perangkat
+        session(['antrian_id' => $antrian->id]);
 
         return response()->json([
-            'nomor'   => $result->nomor,
-            'layanan' => $result->layanan_kode,
-            'loket'   => $result->loket
+            'nomor'   => $antrian->nomor,
+            'layanan' => $antrian->layanan_kode,
+            'loket'   => $antrian->loket
         ]);
     }
 
 
-
     /*
     |--------------------------------------------------------------------------
-    | CEK ANTRIAN (GET ?nomor=)
+    | CEK ANTRIAN
     |--------------------------------------------------------------------------
     */
     public function cekForm()
@@ -114,9 +114,15 @@ class AntrianController extends Controller
         return back()->with('success', 'Antrian berhasil dibatalkan.');
     }
 
+
+    /*
+    |--------------------------------------------------------------------------
+    | CEK STATUS AJAX
+    |--------------------------------------------------------------------------
+    */
     public function cekStatusAjax($id)
     {
-        $data = \App\Models\Antrian::find($id);
+        $data = Antrian::find($id);
 
         if (!$data) {
             return response()->json(null);

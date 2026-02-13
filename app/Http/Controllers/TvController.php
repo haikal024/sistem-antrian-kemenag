@@ -14,50 +14,42 @@ class TvController extends Controller
 
         $antrian = Antrian::where('status', 'dipanggil')
             ->whereDate('tanggal', $hariIni)
-            ->latest('id')
             ->first();
 
         return view('tv', compact('antrian'));
     }
 
-    public function data()
-    {
-        $hariIni = date('Y-m-d');
+public function data()
+{
+    $hariIni = today();
 
-        $current = DB::table('antrian')
-            ->join('master_layanan', 'antrian.layanan_kode', '=', 'master_layanan.kode')
-            ->where('antrian.status', 'dipanggil')
-            ->whereDate('antrian.tanggal', $hariIni)
-            ->select(
-                'antrian.nomor',
-                'antrian.loket',
-                'antrian.layanan_kode',
-                'master_layanan.singkat as nama_layanan' // ⬅ GANTI DI SINI
-            )
-            ->orderByDesc('antrian.id')
-            ->first();
+    $current = Antrian::whereDate('tanggal', $hariIni)
+        ->where('status', 'dipanggil')
+        ->orderBy('id', 'desc') // selalu ambil terbaru
+        ->first();
 
-        $loketData = Antrian::where('status', 'dipanggil')
-            ->whereDate('tanggal', $hariIni)
-            ->select('loket')
-            ->selectRaw('MAX(nomor) as nomor')
-            ->groupBy('loket')
-            ->pluck('nomor', 'loket');
+    $loketData = Antrian::whereDate('tanggal', $hariIni)
+        ->where('status', 'dipanggil')
+        ->select('loket')
+        ->selectRaw('MAX(nomor) as nomor')
+        ->groupBy('loket')
+        ->pluck('nomor', 'loket');
 
-        return response()->json([
-            'current' => $current
-                ? $current->layanan_kode . '-' . $current->nomor
-                : '---',
+    return response()->json([
+        'id' => $current->id ?? null,
+        'current' => $current 
+            ? $current->layanan_kode . '-' . $current->nomor
+            : null,
+        'nomor' => $current->nomor ?? null,
+        'nama_layanan' => $current->layanan_kode ?? null,
+        'loket' => $current->loket ?? null,
 
-            'nama_layanan' => $current->nama_layanan ?? '',
-            'nomor' => $current->nomor ?? '',
-            'loket' => $current->loket ?? '-',
+        'l1' => $loketData[1] ?? '-',
+        'l2' => $loketData[2] ?? '-',
+        'l3' => $loketData[3] ?? '-',
+        'l4' => $loketData[4] ?? '-',
+        'l5' => $loketData[5] ?? '-',
+    ]);
+}
 
-            'l1' => $loketData[1] ?? '-',
-            'l2' => $loketData[2] ?? '-',
-            'l3' => $loketData[3] ?? '-',
-            'l4' => $loketData[4] ?? '-',
-            'l5' => $loketData[5] ?? '-',
-        ]);
-    }
 }

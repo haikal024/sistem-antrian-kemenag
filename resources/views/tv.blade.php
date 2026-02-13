@@ -5,22 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Display Antrian - Kemenag Gowa</title>
-    <link rel="stylesheet" href="/css/style.css">
+
     <style>
-        /* ================= RESET ================= */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: "Segoe UI", Arial, sans-serif;
-            -webkit-user-select: none;
-            user-select: none;
         }
 
         html,
         body {
             height: 100%;
-            overflow: hidden;
         }
 
         body {
@@ -30,15 +26,13 @@
             color: white;
         }
 
-
-        /* ================= HEADER ================= */
+        /* HEADER */
         .topbar {
-            height: 90px;
+            height: 80px;
             background: #14532d;
             display: flex;
             align-items: center;
-            padding: 0 50px;
-            height: 350px;
+            padding: 0 5%;
         }
 
         .brand {
@@ -48,11 +42,11 @@
         }
 
         .brand img {
-            width: 60px;
+            width: 50px;
         }
 
         .brand h1 {
-            font-size: 22px;
+            font-size: 20px;
         }
 
         .brand p {
@@ -60,200 +54,158 @@
             opacity: .9;
         }
 
-
-        /* ================= MAIN ================= */
+        /* MAIN */
         .main-container {
             flex: 1;
             display: flex;
             align-items: center;
-            padding: 0 180px 0 140px;
+            justify-content: space-between;
+            padding: 40px 8%;
+            gap: 40px;
         }
 
+        /* CALL BOX */
         .call-box {
-            width: 780px;
-            padding: 50px 60px;
-            border-radius: 32px;
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(20px);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, .45);
-            margin: 20px;
+            flex: 0 0 68%;
+            max-width: 900px;
+            padding: 45px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .05);
+            text-align: center;
         }
 
         .title {
-            font-size: 30px;
-            letter-spacing: 4px;
+            font-size: 22px;
+            letter-spacing: 3px;
             margin-bottom: 25px;
-            opacity: .85;
-            text-align: center;
+            opacity: .9;
         }
 
         .number {
-            font-size: 150px;
+            font-size: clamp(60px, 9vw, 120px);
             font-weight: 800;
-            line-height: 1;
-            margin: 20px 0;
-            text-align: center;
+            margin-bottom: 20px;
+            transition: .3s;
         }
 
         .highlight {
-            transform: scale(1.1);
+            transform: scale(1.05);
             color: #00ff9c;
-            text-shadow: 0 0 25px rgba(0, 255, 156, .6);
         }
 
         .loket-info {
-            margin-top: 30px;
-            background: rgba(0, 255, 156, 0.15);
-            border: 1px solid rgba(0, 255, 156, 0.4);
-            padding: 16px 45px;
-            border-radius: 14px;
-            font-size: 26px;
+            margin-top: 10px;
+            padding: 14px 25px;
+            border-radius: 10px;
+            border: 1px solid #00ff9c;
+            font-size: 20px;
             font-weight: 600;
-            text-align: center;
         }
 
-
-        /* ================= LANYARD ================= */
+        /* LANYARD */
         .lanyard-wrapper {
-            position: fixed;
-            top: 100px;
-            right: 120px;
+            flex: 0 0 28%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            z-index: 100;
         }
 
         .lanyard-hook {
-            width: 18px;
-            height: 18px;
-            background: #bbb;
+            width: 14px;
+            height: 14px;
+            background: #ccc;
             border-radius: 50%;
-            box-shadow: 0 0 10px rgba(0, 0, 0, .5);
         }
 
         .lanyard-string {
-            width: 4px;
-            height: 110px;
+            width: 3px;
+            height: 90px;
             background: linear-gradient(to bottom, #eee, #777);
         }
 
-        /* 🔥 VIDEO CARD + ANIMASI */
         .video-card {
             width: 260px;
-            padding: 20px;
-            border-radius: 25px;
+            padding: 15px;
+            border-radius: 20px;
             background: #0b3d2e;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, .6);
             text-align: center;
-            transform-origin: top center;
-            cursor: grab;
-
-            /* Tambahan animasi */
-            animation: swing 5s ease-in-out infinite;
-        }
-
-        .video-card h3 {
-            margin-bottom: 15px;
-            font-size: 18px;
-            letter-spacing: 1px;
+            animation: swing 6s ease-in-out infinite;
         }
 
         .video-card video {
             width: 100%;
-            border-radius: 18px;
+            border-radius: 12px;
         }
 
-        /* 🔥 KEYFRAMES AYUNAN */
         @keyframes swing {
             0% {
-                transform: rotate(-2deg);
+                transform: rotate(-1deg);
             }
 
             50% {
-                transform: rotate(2deg);
+                transform: rotate(1deg);
             }
 
             100% {
-                transform: rotate(-2deg);
+                transform: rotate(-1deg);
             }
         }
 
-
-        /* ================= BOTTOM BAR ================= */
+        /* BOTTOM */
         .bottom-bar {
-            height: 120px;
-            background: linear-gradient(90deg, #062c20, #093c2c, #062c20);
+            height: 80px;
+            background: #062c20;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             align-items: center;
             text-align: center;
-            font-weight: bold;
-        }
-
-        .bottom-bar div {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
         }
 
         .bottom-bar span {
-            font-size: 44px;
+            display: block;
+            font-size: 26px;
             color: #00ff9c;
         }
 
-
-        /* ================= RUNNING TEXT ================= */
+        /* RUNNING TEXT */
         .running {
-            height: 65px;
+            height: 45px;
             background: #041f17;
             display: flex;
             align-items: center;
             overflow: hidden;
-            position: relative;
-            border-top: 1px solid rgba(0, 255, 156, .2);
-        }
-
-        .running::before {
-            content: "INFORMASI";
-            position: absolute;
-            left: 0;
-            height: 100%;
-            padding: 0 30px;
-            display: flex;
-            align-items: center;
-            background: #00ff9c;
-            color: #002b1f;
-            font-weight: bold;
-            letter-spacing: 1px;
-            z-index: 2;
         }
 
         .running span {
             white-space: nowrap;
-            padding-left: 200px;
-            font-size: 20px;
+            padding-left: 100%;
             animation: marquee 25s linear infinite;
-            letter-spacing: 1px;
         }
 
         @keyframes marquee {
             from {
-                transform: translateX(0);
+                transform: translateX(0)
             }
 
             to {
-                transform: translateX(-100%);
+                transform: translateX(-100%)
+            }
+        }
+
+        @media(max-width:1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .call-box {
+                width: 100%;
             }
         }
     </style>
-
-
 </head>
 
 <body>
 
-    <!-- HEADER -->
     <div class="topbar">
         <div class="brand">
             <img src="{{ asset('images/logo kemenag.png') }}">
@@ -264,21 +216,8 @@
         </div>
     </div>
 
-    <!-- LANYARD -->
-    <div class="lanyard-wrapper">
-        <div class="lanyard-hook"></div>
-        <div class="lanyard-string"></div>
-
-        <div class="video-card" id="videoCard">
-            <h3>PPL UINAM</h3>
-            <video autoplay muted loop>
-                <source src="{{ asset('video/background.mp4') }}" type="video/mp4">
-            </video>
-        </div>
-    </div>
-
-    <!-- MAIN -->
     <div class="main-container">
+
         <div class="call-box">
             <div class="title">PANGGILAN SEKARANG</div>
 
@@ -290,9 +229,20 @@
                 SILAKAN MENUJU LOKET {{ $antrian->loket ?? '-' }}
             </div>
         </div>
+
+        <div class="lanyard-wrapper">
+            <div class="lanyard-hook"></div>
+            <div class="lanyard-string"></div>
+            <div class="video-card">
+                <h3>PPL UINAM</h3>
+                <video autoplay muted loop playsinline>
+                    <source src="{{ asset('video/background.mp4') }}" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
     </div>
 
-    <!-- BOTTOM -->
     <div class="bottom-bar">
         <div>LOKET 1 <span id="l1">{{ $loket1 ?? '-' }}</span></div>
         <div>LOKET 2 <span id="l2">{{ $loket2 ?? '-' }}</span></div>
@@ -347,57 +297,41 @@
         }
 
 
-        /* ================= AUTO REFRESH ================= */
+        /* ================= AUTO UPDATE ================= */
 
-        let lastNumber = document.getElementById("nomorDisplay").innerText;
+       let lastId = null;
 
-        setInterval(() => {
+async function loadData() {
 
-            fetch("/tv-data")
-                .then(res => res.json())
-                .then(data => {
+    const res = await fetch("/tv-data?" + Date.now());
+    const data = await res.json();
 
-                    if (!data) return;
+    if (!data || !data.id) return;
 
-                    if (data.current !== lastNumber) {
+    if (data.id !== lastId) {
 
-                        // Update nomor
-                        document.getElementById("nomorDisplay").innerText = data.current;
+        document.getElementById("nomorDisplay").innerText = data.current;
+        document.getElementById("loketDisplay").innerText =
+            "SILAKAN MENUJU LOKET " + data.loket;
 
-                        // Update loket
-                        document.getElementById("loketDisplay").innerText =
-                            "SILAKAN MENUJU LOKET " + data.loket;
+        document.getElementById("ding").play().catch(()=>{});
 
-                        // Ding
-                        const ding = document.getElementById("ding");
-                        ding.currentTime = 0;
-                        ding.play().catch(() => {});
+        speakAntrian(
+            data.nama_layanan,
+            data.nomor,
+            data.loket
+        );
 
-                        // Highlight
-                        const numberEl = document.getElementById("nomorDisplay");
-                        numberEl.classList.add("highlight");
-                        setTimeout(() => {
-                            numberEl.classList.remove("highlight");
-                        }, 600);
+        lastId = data.id;
+    }
 
-                        // 🔊 PANGGIL SUARA (nama lengkap)
-                        speakAntrian(
-                            data.nama_layanan,
-                            data.nomor,
-                            data.loket
-                        );
+    ["l1","l2","l3","l4","l5"].forEach(id=>{
+        document.getElementById(id).innerText=data[id]??"-";
+    });
+}
 
-                        lastNumber = data.current;
-                    }
+setInterval(loadData,2000);
 
-                    // Update loket bawah
-                    ["l1", "l2", "l3", "l4", "l5"].forEach(id => {
-                        document.getElementById(id).innerText = data[id] ?? "-";
-                    });
-
-                });
-
-        }, 3000);
     </script>
 </body>
 

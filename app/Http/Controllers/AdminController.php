@@ -36,13 +36,26 @@ class AdminController extends Controller
     }
 
     // ================= AKSI PANGGIL =================
-    public function panggilAksi($id)
-    {
-        Antrian::where('id', $id)
-            ->update(['status' => 'dipanggil']);
+ public function panggilAksi($id)
+{
+    $antrian = Antrian::find($id);
 
-        return back()->with('panggil', true);
+    if (!$antrian) {
+        return back();
     }
+
+    // ❌ JANGAN reset ke selesai
+    // ❌ JANGAN update status lain
+
+    // Cukup ubah yang ini jadi dipanggil
+    $antrian->status = 'dipanggil';
+    $antrian->save();
+
+    return back();
+}
+
+
+
 
 
     // ================= RESET HARI INI =================
